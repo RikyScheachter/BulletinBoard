@@ -1,0 +1,41 @@
+<!-- <input [(ngModel)]="ad.title" placeholder="כותרת">
+<input [(ngModel)]="ad.description" placeholder="תיאור">
+<input [(ngModel)]="ad.category" placeholder="קטגוריה">
+<input [(ngModel)]="ad.location" placeholder="מיקום">
+<button (click)="save()">שמור</button> -->
+<div class="form-card">
+    <h2>הוספת מודעה חדשה</h2>
+  
+    <form (ngSubmit)="save()">
+      <label>
+        כותרת
+        <input type="text" [(ngModel)]="ad.title" name="title" required>
+      </label>
+  
+      <label>
+        תיאור
+        <textarea [(ngModel)]="ad.description" name="description" rows="4"></textarea>
+      </label>
+  
+      <label>
+        קטגוריה
+        <select [(ngModel)]="ad.category" name="category">
+          <option value="">בחר קטגוריה</option>
+          <option value="מכירה">מכירה</option>
+          <option value="קנייה">קנייה</option>
+          <option value="שירותים">שירותים</option>
+          <option value="חינוך">חינוך</option>
+          <option value="עסקים">עסקים</option>
+          <option value="כללי">כללי</option>
+
+        </select>
+      </label>
+  
+      <label>
+        מיקום
+        <input type="text" [(ngModel)]="ad.location" name="location">
+      </label>
+  
+      <button type="submit">שמור מודעה</button>
+    </form>
+  </div>

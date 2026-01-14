@@ -1,0 +1,44 @@
+<!-- <input [(ngModel)]="search" placeholder="חיפוש">
+
+<ul>
+  <li *ngFor="let ad of filtered()">
+    <b>{{ad.title}}</b> – {{ad.description}}
+    <button (click)="remove(ad.id!)">מחק</button>
+  </li>
+</ul> -->
+<div class="header">
+  <h1>What's good <span>IN THE HOOD!</span></h1>
+  <p>Read & share posts in your neighborhood</p>
+
+  <div class="search-bar">
+    <input type="text" placeholder="Search by title or description" [(ngModel)]="search">
+    <button (click)="applyFilter()">GO</button>
+    <button (click)="clearFilter()">Clear</button>
+  </div>
+</div>
+<div class="toolbar">
+  <button (click)="openForm()">➕ הוספת מודעה</button>
+</div>
+<div class="container">
+    <div class="card" *ngFor="let ad of filtered(); let i = index">
+      <img [src]="'https://picsum.photos/300/180?random=' + i" alt="ad image">
+    <div class="card-body">
+      <h3>{{ ad.title }}</h3>
+      <p class="location">{{ ad.location }}</p>
+      <p>{{ ad.description }}</p>
+
+      <div class="card-actions" *ngIf="ad.userId === currentUserId">
+        <button (click)="edit(ad.id!)" class="edit-btn">✏️</button>
+        <button (click)="remove(ad.id!)" class="delete-btn">🗑️</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- פופאפ -->
+<div class="modal-backdrop" *ngIf="showForm">
+  <div class="modal">
+    <button class="close" (click)="closeForm()">✖</button>
+    <app-ad-form [selectedAd]="selectedAd" (saved)="onAdSaved()"></app-ad-form>
+  </div>
+</div>

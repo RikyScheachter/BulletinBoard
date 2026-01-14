@@ -1,0 +1,1 @@
+{"ast":null,"code":"// import { routes } from './app.routes';\nimport { provideClientHydration } from '@angular/platform-browser';\nexport const appConfig = {\n  providers: [provideClientHydration()]\n};","map":null,"metadata":{},"sourceType":"module","externalDependencies":[]}
